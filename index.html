@@ -48,8 +48,30 @@
       <h2 id="kits-title">Bot kits</h2>
       <p>Download on Gumroad or pay directly with USDC for manual delivery.</p>
       <div class="kit-list">
-        <article><h3>TokenGuard Pre-Trade Bot Guard Kit</h3><p>Instant ZIP download: automated pre-trade rug/honeypot guard script, JSON risk thresholds, Telegram/Discord webhook alerts, and zero-key RPC setup.</p><div class="actions"><a class="buy" href="https://playmaster72.gumroad.com/l/tokenguard-scanner?offer_code=CYBER40" data-umami-event="gumroad-click">Gumroad · $17.40 (40% OFF) ↗</a><a href="tokenguard-scanner/#recipient">Pay 29 USDC ↗</a></div></article>
-        <article><h3>Crypto Alpha Scanner Pro Alert Bot Kit</h3><p>Instant ZIP download: Python Hyperliquid + Binance funding &amp; Polymarket spread scanner, Telegram/Discord webhook alerts, and CSV/JSON export.</p><div class="actions"><a class="buy" href="https://playmaster72.gumroad.com/l/crypto-alpha-scanner?offer_code=CYBER40" data-umami-event="gumroad-click">Gumroad · $11.40 (40% OFF) ↗</a><a href="crypto-alpha-scanner/#pro-kit">Pay 19 USDC ↗</a></div></article>
+        <article>
+          <h3>TokenGuard Pre-Trade Bot Guard Kit</h3>
+          <p>Instant ZIP download: Node.js 22+ &amp; Python 3.10+ pre-trade rug/honeypot policy gate (zero deps, GoPlus Security API, fail-closed exit code 2).</p>
+          <details class="kit-preview" open data-umami-event="kit-preview">
+            <summary>Peek inside tokenguard-bot-kit-v1.0.zip (8 files · CLI preview)</summary>
+            <p class="manifest">Files: <code>node/guard.mjs</code>, <code>node/cli.mjs</code>, <code>node/guard.test.mjs</code>, <code>python/tokenguard.py</code>, <code>python/test_tokenguard.py</code>, <code>README.md</code></p>
+            <pre><code>node node/cli.mjs base 0x833589fcd6edb6e08f4c7c32d4f71b54bda02913 \
+  0x940181a94a35a4569e4529a3cdfb74e38fd98631 --max-tax-bps 500
+# Exit 0 = allow | Exit 2 = block (honeypot, high tax, or missing evidence)</code></pre>
+          </details>
+          <div class="actions"><a class="buy" href="https://playmaster72.gumroad.com/l/tokenguard-scanner?offer_code=CYBER40" data-umami-event="gumroad-click">Gumroad · <s>$29</s> $17.40 (40% OFF) ↗</a><a href="tokenguard-scanner/#recipient">Pay 29 USDC ↗</a></div>
+        </article>
+        <article>
+          <h3>Crypto Alpha Scanner Pro Alert Bot Kit</h3>
+          <p>Instant ZIP download: Python 3.10+ stdlib Hyperliquid + Binance funding &amp; Polymarket spread scanner, Telegram/Discord webhook alerts, and CSV/JSON export.</p>
+          <details class="kit-preview" open data-umami-event="kit-preview">
+            <summary>Peek inside crypto-alpha-pro-kit-v1.0.zip (4 files · CLI preview)</summary>
+            <p class="manifest">Files: <code>scanner_pro.py</code>, <code>test_scanner_pro.py</code>, <code>README.md</code>, <code>LISTING.md</code></p>
+            <pre><code>python scanner_pro.py --watch 300 --cooldown 3600 \
+  --min-apr 25 --min-spread 0.04 --min-volume 10000 --csv funding.csv
+# Sends Discord/Telegram webhook alerts · no wallet or exchange keys needed</code></pre>
+          </details>
+          <div class="actions"><a class="buy" href="https://playmaster72.gumroad.com/l/crypto-alpha-scanner?offer_code=CYBER40" data-umami-event="gumroad-click">Gumroad · <s>$19</s> $11.40 (40% OFF) ↗</a><a href="crypto-alpha-scanner/#pro-kit">Pay 19 USDC ↗</a></div>
+        </article>
       </div>
     </section>
     <aside class="referral" aria-label="Binance referral"><p><strong>Binance referral</strong><br>CipherHouse may earn a commission if you register using this link.</p><a href="https://www.binance.com/register?ref=VV7NYW90" rel="sponsored noreferrer" data-umami-event="binance-click">Visit Binance ↗</a></aside>

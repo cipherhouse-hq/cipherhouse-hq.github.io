@@ -32,6 +32,12 @@ small { color: var(--muted); font: .68rem/1.4 ui-monospace, Consolas, monospace;
 .buy { background: var(--ink); color: var(--paper); padding: .55rem .8rem; text-decoration: none; }
 .buy:hover { text-decoration: underline; }
 .buy:focus-visible { outline-color: var(--ink); }
+.buy s { opacity: .68; margin-right: .22rem; font-weight: 400; }
+.kit-preview { margin: .85rem 0 1.05rem; border-top: 1px solid var(--line); padding-top: .65rem; }
+.kit-preview summary { cursor: pointer; font-size: .84rem; font-weight: 600; color: var(--ink); }
+.kit-preview .manifest { margin: .5rem 0 .45rem; font-size: .78rem; color: var(--muted); line-height: 1.45; }
+.kit-preview pre { margin: 0; padding: .65rem .75rem; background: #151617; color: #ece8de; border-radius: 4px; overflow-x: auto; font-size: .74rem; line-height: 1.45; }
+.kit-preview code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 .referral, .footer { flex-wrap: wrap; padding-block: 1.35rem; }
 .referral { border-bottom: 1px solid var(--line); }
 .referral p, .footer p { margin: 0; }
