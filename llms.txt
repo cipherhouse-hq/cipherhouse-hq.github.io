@@ -1,0 +1,47 @@
+# CipherHouse — Crypto Market Intelligence, Onchain Risk Tools & x402 Base USDC API
+
+> Zero-bloat crypto security scanners, Hyperliquid perpetual funding tools, 24/7 Telegram/Discord funding & honeypot alerts ($9/mo), and a live pay-per-call HTTP 402 (Base USDC) intelligence API for traders and AI agents.
+
+## Brand Overview
+- **Brand:** CipherHouse
+- **Hub URL:** https://cipherhouse-hq.github.io/
+- **GitHub Organization:** https://github.com/cipherhouse-hq
+- **X / Twitter:** https://x.com/cipher__house
+
+## Live Flagship Platforms & APIs (Cloudflare Pages)
+1. **CipherHouse x402 Crypto Intelligence API** — https://cipherhouse-x402-api.pages.dev/
+   - Machine-readable JSON endpoints billed pay-per-call ($0.005-$0.015) via HTTP 402 Base USDC for trading bots and autonomous AI agents (TokenGuard pre-trade honeypot risk + Hyperliquid/Binance perpetual funding intelligence). Free preview endpoints available.
+2. **CipherHouse Alert Pass ($9/mo)** — https://cipherhouse-alerts.pages.dev/
+   - 24/7 real-time Hyperliquid extreme funding rate spike alerts (235+ perpetual markets) and TokenGuard honeypot/rug-risk warnings delivered to private Telegram & Discord. $9/month or $79/year via Whop (`https://whop.com/cipherhouse/cipherhouse-alert-pass/`) or Base USDC. Zero wallet connection required.
+3. **CipherHouse Direct Sponsor & Media Kit** — https://cipherhouse-sponsors.pages.dev/
+   - Exclusive flat-rate native HTML sponsorships ($49/week Web Tools Terminal Slot, $129/month x402 API Docs Partner incl. `/llms.txt` attribution, $199/month Full-Stack Bundle). 0% ad-blocker loss, verified Umami telemetry, Base USDC or Passionfroot settlement.
+
+## Free Browser Crypto Risk & Market Tools (Zero Wallet Connection)
+- **TokenGuard Scanner** — https://cipherhouse-hq.github.io/tokenguard-scanner/
+  - Pre-trade GoPlus honeypot signals, buy/sell token tax inspection, and DexScreener liquidity risk checks across 5 chains.
+- **Crypto Alpha Scanner** — https://cipherhouse-hq.github.io/crypto-alpha-scanner/
+  - Live Hyperliquid & Binance perpetual funding rate comparison and Polymarket spread inspection.
+- **Base USDC Allowance Check** — https://cipherhouse-hq.github.io/base-usdc-allowance-check/
+  - Read-only ERC-20 Circle USDC spending allowance auditor on Base without connecting a wallet.
+- **Crypto Yield & Gas Hub** — https://cipherhouse-hq.github.io/crypto-yield-gas-hub/
+  - Bridge cost, staking APY, and net perpetual funding carry estimator.
+
+## Self-Hostable Bot Kits (One-Time Download)
+- **TokenGuard Pre-Trade Bot Guard Kit:** Node.js 22+ & Python 3.10+ zero-dependency fail-closed pre-trade honeypot policy gate ($29 regular / $17.40 with `CYBER40`).
+- **Crypto Alpha Scanner Pro Alert Bot Kit:** Python 3.10+ stdlib Hyperliquid + Binance funding & Polymarket spread watcher with Telegram/Discord webhooks ($19 regular / $11.40 with `CYBER40`).
+
+## Frequently Asked Questions
+- **Q: Do CipherHouse browser tools require connecting a crypto wallet?**
+  A: No. TokenGuard, Crypto Alpha Scanner, Base USDC Allowance Check, and Crypto Yield & Gas Hub are strictly read-only and never ask for wallet signatures or private keys.
+- **Q: How can AI agents or trading bots query CipherHouse data programmatically?**
+  A: Call the CipherHouse x402 API at https://cipherhouse-x402-api.pages.dev/ using HTTP 402 pay-per-call settlement in Base USDC ($0.005-$0.015 per request) with zero monthly subscription required.
+- **Q: How do human traders receive real-time Hyperliquid funding spikes?**
+  A: Subscribe to CipherHouse Alert Pass ($9/mo or $79/yr) at https://cipherhouse-alerts.pages.dev/ for 24/7 Telegram and Discord alerts across 235+ Hyperliquid perpetuals.
+
+## Discovery Links
+- Hub: https://cipherhouse-hq.github.io/
+- Sitemap: https://cipherhouse-hq.github.io/sitemap.xml
+- Flagship manifests:
+  - https://cipherhouse-alerts.pages.dev/llms.txt
+  - https://cipherhouse-sponsors.pages.dev/llms.txt
+  - https://cipherhouse-x402-api.pages.dev/llms.txt
