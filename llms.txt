@@ -27,8 +27,8 @@
   - Bridge cost, staking APY, and net perpetual funding carry estimator.
 
 ## Self-Hostable Bot Kits (One-Time Download)
-- **TokenGuard Pre-Trade Bot Guard Kit:** Node.js 22+ & Python 3.10+ zero-dependency fail-closed pre-trade honeypot policy gate ($29 regular / $17.40 with `CYBER40`).
-- **Crypto Alpha Scanner Pro Alert Bot Kit:** Python 3.10+ stdlib Hyperliquid + Binance funding & Polymarket spread watcher with Telegram/Discord webhooks ($19 regular / $11.40 with `CYBER40`).
+- **TokenGuard Pre-Trade Bot Guard Kit:** Node.js 22+ & Python 3.10+ zero-dependency fail-closed pre-trade honeypot policy gate ($29).
+- **Crypto Alpha Scanner Pro Alert Bot Kit:** Python 3.10+ stdlib Hyperliquid + Binance funding & Polymarket spread watcher with Telegram/Discord webhooks ($19).
 
 ## Frequently Asked Questions
 - **Q: Do CipherHouse browser tools require connecting a crypto wallet?**
