@@ -18,7 +18,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://cipherhouse-hq.github.io/cipherhouse.png">
   <meta name="twitter:site" content="@cipher__house">
-  <script defer src="https://analytics.ratingplay.cc/script.js" data-website-id="602910a4-1961-442e-9165-1c764be4c25b" data-domains="cipherhouse-hq.github.io" data-exclude-search="true" data-exclude-hash="true" data-do-not-track="true"></script>
+  <script defer src="buy-filter.js"></script>
+<script defer src="https://analytics.ratingplay.cc/script.js" data-website-id="602910a4-1961-442e-9165-1c764be4c25b" data-domains="cipherhouse-hq.github.io" data-exclude-search="true" data-exclude-hash="true" data-do-not-track="true" data-before-send="buyIntentFilter"></script>
 
   <script type="application/ld+json">
   {"@context": "https://schema.org", "@type": "Organization", "name": "CipherHouse", "url": "https://cipherhouse-hq.github.io/", "logo": "https://cipherhouse-hq.github.io/cipherhouse.png", "sameAs": ["https://x.com/cipher__house", "https://github.com/cipherhouse-hq"]}
@@ -29,9 +30,10 @@
   <script type="application/ld+json">
   {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do CipherHouse crypto risk tools require connecting my wallet?", "acceptedAnswer": {"@type": "Answer", "text": "No. All CipherHouse web tools—including TokenGuard Scanner, Crypto Alpha Scanner, Base USDC Allowance Check, and Crypto Yield & Gas Hub—are read-only and never ask for wallet connections or private keys."}}, {"@type": "Question", "name": "How can AI agents and bots call CipherHouse crypto risk and funding data?", "acceptedAnswer": {"@type": "Answer", "text": "Bots and AI agents can query the CipherHouse x402 API at https://cipherhouse-x402-api.pages.dev/ with HTTP 402 pay-per-call Base USDC settlement ($0.005-$0.015 per call) and zero monthly API key lock-in."}}, {"@type": "Question", "name": "How can I get 24/7 Hyperliquid extreme funding rate alerts?", "acceptedAnswer": {"@type": "Answer", "text": "CipherHouse Alert Pass (https://cipherhouse-alerts.pages.dev/) monitors 235+ Hyperliquid perpetual markets plus TokenGuard honeypot signals and pushes real-time alerts to Telegram and Discord for $9/month."}}, {"@type": "Question", "name": "Does CipherHouse accept direct crypto sponsorships?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Direct flat-rate native HTML sponsorship slots ($49/week to $199/month, 0% ad-blocker loss, verified Umami click telemetry) are listed at https://cipherhouse-sponsors.pages.dev/ with Base USDC or Passionfroot settlement."}}]}
   </script>
+<style id="promo-css">/* ended promo, retired kit */#cyber40-bar,.cyber-bar,.promo-bar,.cyber-strip{display:none!important}</style>
 </head>
 <body>
-<div id="cyber40-bar" style="background:#151617;color:#F4F1E8;text-align:center;padding:9px 14px;font-family:system-ui,-apple-system,sans-serif;font-size:13px;line-height:1.4;border-bottom:1px solid #2b2e33;"><strong>Cyber Week 40% OFF</strong> (ends Dec 2, <code style="background:#24272c;color:#4ade80;padding:2px 6px;border-radius:4px;font-weight:700;">CYBER40</code> auto-applied): <a href="https://quietstacklabs.gumroad.com/l/tokenguard-scanner?offer_code=CYBER40" data-umami-event="gumroad-click" style="color:#4ade80;font-weight:700;text-decoration:underline;">TokenGuard Kit $17.40 ↗</a> (was $29) &middot; <a href="https://quietstacklabs.gumroad.com/l/crypto-alpha-scanner?offer_code=CYBER40" data-umami-event="gumroad-click" style="color:#4ade80;font-weight:700;text-decoration:underline;">Alpha Bot Kit $11.40 ↗</a> (was $19).</div>
+<div id="cyber40-bar" style="background:#151617;color:#F4F1E8;text-align:center;padding:9px 14px;font-family:system-ui,-apple-system,sans-serif;font-size:13px;line-height:1.4;border-bottom:1px solid #2b2e33;"><strong>Cyber Week 40% OFF</strong> (ends Dec 2, <code style="background:#24272c;color:#4ade80;padding:2px 6px;border-radius:4px;font-weight:700;">CYBER40</code> auto-applied): <a href="https://cipherhouse-hq.github.io/tokenguard-scanner/#recipient" style="color:#4ade80;font-weight:700;text-decoration:underline;" data-umami-event="usdc-buy-click">Pay with USDC &rarr;</a> (was $29) &middot; <a href="https://cipherhouse-hq.github.io/crypto-alpha-scanner/#pro-kit" style="color:#4ade80;font-weight:700;text-decoration:underline;" data-umami-event="usdc-buy-click">Pay with USDC &rarr;</a> (was $19).</div>
   <header class="masthead">
     <div class="wrap">
       <div class="topbar"><a class="brand" href="./"><img src="cipherhouse.svg" alt="" width="36" height="36">CipherHouse</a><nav aria-label="Main navigation"><a href="#tools">Tools</a><a href="#portals">API &amp; Alerts</a><a href="#kits">Bot kits</a><a href="https://cipherhouse-sponsors.pages.dev/" target="_blank" rel="noopener noreferrer" data-umami-event="sponsor-kit-click">Sponsor ↗</a><a href="https://x.com/cipher__house">Follow on X ↗</a></nav></div>
@@ -61,11 +63,11 @@
     </section>
     <section id="kits" aria-labelledby="kits-title">
       <h2 id="kits-title">Bot kits</h2>
-      <p>Download on Gumroad or pay directly with USDC for manual delivery.</p>
+      <p>Pay directly with USDC for manual delivery.</p>
       <div class="kit-list">
         <article>
           <h3>TokenGuard Pre-Trade Bot Guard Kit</h3>
-          <p>Instant ZIP download: Node.js 22+ &amp; Python 3.10+ pre-trade rug/honeypot policy gate (zero deps, GoPlus Security API, fail-closed exit code 2).</p>
+          <p>ZIP sent manually after USDC payment: Node.js 22+ &amp; Python 3.10+ pre-trade rug/honeypot policy gate (zero deps, GoPlus Security API, fail-closed exit code 2).</p>
           <details class="kit-preview" open data-umami-event="kit-preview">
             <summary>Peek inside tokenguard-bot-kit-v1.0.zip (8 files · CLI preview)</summary>
             <p class="manifest">Files: <code>node/guard.mjs</code>, <code>node/cli.mjs</code>, <code>node/guard.test.mjs</code>, <code>python/tokenguard.py</code>, <code>python/test_tokenguard.py</code>, <code>README.md</code></p>
@@ -73,11 +75,11 @@
   0x940181a94a35a4569e4529a3cdfb74e38fd98631 --max-tax-bps 500
 # Exit 0 = allow | Exit 2 = block (honeypot, high tax, or missing evidence)</code></pre>
           </details>
-          <div class="actions"><a class="buy" href="https://quietstacklabs.gumroad.com/l/tokenguard-scanner?offer_code=CYBER40" data-umami-event="gumroad-click">Gumroad · <s>$29</s> $17.40 (40% OFF) ↗</a><a href="tokenguard-scanner/#recipient">Pay 29 USDC ↗</a></div>
+          <div class="actions"><a href="tokenguard-scanner/#recipient">Pay 29 USDC ↗</a></div>
         </article>
         <article>
           <h3>Crypto Alpha Scanner Pro Alert Bot Kit</h3>
-          <p>Instant ZIP download: Python 3.10+ stdlib Hyperliquid + Binance funding &amp; Polymarket spread scanner, Telegram/Discord webhook alerts, and CSV/JSON export.</p>
+          <p>ZIP sent manually after USDC payment: Python 3.10+ stdlib Hyperliquid + Binance funding &amp; Polymarket spread scanner, Telegram/Discord webhook alerts, and CSV/JSON export.</p>
           <details class="kit-preview" open data-umami-event="kit-preview">
             <summary>Peek inside crypto-alpha-pro-kit-v1.0.zip (4 files · CLI preview)</summary>
             <p class="manifest">Files: <code>scanner_pro.py</code>, <code>test_scanner_pro.py</code>, <code>README.md</code>, <code>LISTING.md</code></p>
@@ -85,7 +87,7 @@
   --min-apr 25 --min-spread 0.04 --min-volume 10000 --csv funding.csv
 # Sends Discord/Telegram webhook alerts · no wallet or exchange keys needed</code></pre>
           </details>
-          <div class="actions"><a class="buy" href="https://quietstacklabs.gumroad.com/l/crypto-alpha-scanner?offer_code=CYBER40" data-umami-event="gumroad-click">Gumroad · <s>$19</s> $11.40 (40% OFF) ↗</a><a href="crypto-alpha-scanner/#pro-kit">Pay 19 USDC ↗</a></div>
+          <div class="actions"><a href="crypto-alpha-scanner/#pro-kit">Pay 19 USDC ↗</a></div>
         </article>
       </div>
     </section>
