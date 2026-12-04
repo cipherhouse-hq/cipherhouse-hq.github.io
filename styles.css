@@ -22,6 +22,15 @@ section { padding-top: clamp(2.7rem, 6vw, 4.5rem); }
 .tool-list { list-style: none; margin: 1.65rem 0 0; padding: 0; border-top: 1px solid var(--ink); }
 .tool-list a { display: grid; grid-template-columns: minmax(8rem, 1fr) minmax(12rem, 1.4fr) minmax(14rem, 2fr) auto; align-items: center; gap: 1rem; min-height: 5rem; padding-block: .9rem; border-bottom: 1px solid var(--line); text-decoration: none; }
 .tool-list a:hover strong, .tool-list a:focus-visible strong { text-decoration: underline; text-underline-offset: .22em; }
+.focus-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; margin-top: 1.5rem; }
+.focus-card { display: flex; flex-direction: column; padding: 1.6rem 1.75rem; border: 1.5px solid var(--ink); background: #fbf9f3; text-decoration: none; transition: transform .15s ease, box-shadow .15s ease; }
+.focus-card:hover, .focus-card:focus-visible { transform: translateY(-2px); box-shadow: 4px 4px 0 var(--ink); }
+.focus-card h3 { font-family: Georgia, "Times New Roman", serif; font-size: clamp(1.45rem, 2.5vw, 1.85rem); font-weight: 400; letter-spacing: -.035em; line-height: 1.15; margin: .45rem 0 .65rem; }
+.focus-card p { margin-bottom: 1.35rem; color: var(--muted); font-size: .95rem; }
+.focus-cta { margin-top: auto; display: inline-flex; align-items: center; gap: .35rem; font-weight: 600; font-size: .92rem; color: var(--ink); }
+.more-tools h2 { font-size: clamp(1.5rem, 3vw, 2.1rem); color: var(--muted); }
+.more-tools .tool-list { margin-top: 1.1rem; border-top-color: var(--line); }
+.more-tools .tool-list a { min-height: 4rem; padding-block: .75rem; }
 small { color: var(--muted); font: .68rem/1.4 ui-monospace, Consolas, monospace; letter-spacing: .06em; text-transform: uppercase; }
 .summary, main p, .footer { color: var(--muted); font-size: .93rem; }
 .arrow { font-size: 1.24rem; }
@@ -43,6 +52,7 @@ small { color: var(--muted); font: .68rem/1.4 ui-monospace, Consolas, monospace;
 .referral p, .footer p { margin: 0; }
 .referral strong { color: var(--ink); }
 @media (max-width: 48rem) {
+  .focus-grid { grid-template-columns: 1fr; }
   .tool-list a { grid-template-columns: minmax(0, 1fr) auto; gap: .18rem 1rem; }
   .tool-list a > :not(.arrow) { grid-column: 1; }
   .arrow { grid-column: 2; grid-row: 2; }

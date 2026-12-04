@@ -3,97 +3,90 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>CipherHouse — Free Token Approval, Honeypot &amp; Funding-Rate Checkers</title>
-  <meta name="description" content="Screen token risk, compare perpetual funding, check Base USDC allowances, and estimate gas and carry.">
+  <title>CipherHouse — x402 Base Payer Classifier &amp; Base USDC Income Statement</title>
+  <meta name="description" content="Classify x402 USDC payers on Base mainnet and generate monthly Base USDC income statements with zero wallet connect.">
   <link rel="canonical" href="https://cipherhouse-hq.github.io/">
   <link rel="icon" type="image/svg+xml" href="cipherhouse.svg">
   <link rel="stylesheet" href="styles.css">
   <meta name="theme-color" content="#151617">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="CipherHouse">
-  <meta property="og:title" content="CipherHouse — Free Token Approval, Honeypot &amp; Funding-Rate Checkers">
-  <meta property="og:description" content="Free tools for token risk, market spreads, Base USDC allowances, gas and carry.">
+  <meta property="og:title" content="CipherHouse — x402 Base Payer Classifier &amp; Base USDC Income Statement">
+  <meta property="og:description" content="Classify x402 USDC payers on Base mainnet and generate monthly Base USDC income statements with zero wallet connect.">
   <meta property="og:url" content="https://cipherhouse-hq.github.io/">
   <meta property="og:image" content="https://cipherhouse-hq.github.io/cipherhouse.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://cipherhouse-hq.github.io/cipherhouse.png">
   <meta name="twitter:site" content="@cipher__house">
   <script defer src="buy-filter.js"></script>
-<script defer src="https://analytics.ratingplay.cc/script.js" data-website-id="602910a4-1961-442e-9165-1c764be4c25b" data-domains="cipherhouse-hq.github.io" data-exclude-search="true" data-exclude-hash="true" data-do-not-track="true" data-before-send="buyIntentFilter"></script>
+  <script defer src="https://analytics.ratingplay.cc/script.js" data-website-id="602910a4-1961-442e-9165-1c764be4c25b" data-domains="cipherhouse-hq.github.io" data-exclude-search="true" data-exclude-hash="true" data-do-not-track="true" data-before-send="buyIntentFilter"></script>
 
   <script type="application/ld+json">
-  {"@context": "https://schema.org", "@type": "Organization", "name": "CipherHouse", "url": "https://cipherhouse-hq.github.io/", "logo": "https://cipherhouse-hq.github.io/cipherhouse.png", "sameAs": ["https://x.com/cipher__house", "https://github.com/cipherhouse-hq"]}
+  {"@context": "https://schema.org", "@type": "Organization", "name": "CipherHouse", "url": "https://cipherhouse-hq.github.io/", "logo": "https://cipherhouse-hq.github.io/cipherhouse.png", "sameAs": ["https://x.com/cipher__house", "https://github.com/cipherhouse-hq", "https://bsky.app/profile/cipherhouse.bsky.social", "https://cipherhouse.hashnode.dev", "https://t.me/cipherhouse_hq", "https://www.youtube.com/@cipherhousehq"]}
   </script>
   <script type="application/ld+json">
-  {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "CipherHouse Crypto Risk & Market Intelligence Suite", "applicationCategory": "FinanceApplication", "operatingSystem": "Web Browser, REST/x402 API, Telegram, Discord", "url": "https://cipherhouse-hq.github.io/", "description": "Zero-wallet-connection crypto risk and market tools: TokenGuard pre-trade honeypot scanner, Hyperliquid/Binance perpetual funding scanner, Base USDC allowance checker, $9/mo Alert Pass, and pay-per-call x402 Base USDC API.", "featureList": ["TokenGuard pre-trade honeypot, tax, and DEX liquidity risk scanner", "Hyperliquid and Binance perpetual funding rate & carry spread scanner", "Read-only Base USDC ERC-20 allowance hygiene checker without wallet connect", "CipherHouse Alert Pass ($9/mo) 24/7 Telegram & Discord funding/honeypot alerts", "Live HTTP 402 (Base USDC) pay-per-call crypto intelligence API for bots and AI agents"], "offers": [{"@type": "Offer", "name": "Free Browser Crypto Tools", "price": "0", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://cipherhouse-hq.github.io/"}, {"@type": "Offer", "name": "CipherHouse Alert Pass (Monthly)", "price": "9.00", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://cipherhouse-alerts.pages.dev/"}], "publisher": {"@type": "Organization", "name": "CipherHouse", "url": "https://cipherhouse-hq.github.io/", "sameAs": ["https://x.com/cipher__house", "https://github.com/cipherhouse-hq"]}}
-  </script>
-  <script type="application/ld+json">
-  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do CipherHouse crypto risk tools require connecting my wallet?", "acceptedAnswer": {"@type": "Answer", "text": "No. All CipherHouse web tools—including TokenGuard Scanner, Crypto Alpha Scanner, Base USDC Allowance Check, and Crypto Yield & Gas Hub—are read-only and never ask for wallet connections or private keys."}}, {"@type": "Question", "name": "How can AI agents and bots call CipherHouse crypto risk and funding data?", "acceptedAnswer": {"@type": "Answer", "text": "Bots and AI agents can query the CipherHouse x402 API at https://cipherhouse-x402-api.pages.dev/ with HTTP 402 pay-per-call Base USDC settlement ($0.005-$0.015 per call) and zero monthly API key lock-in."}}, {"@type": "Question", "name": "How can I get 24/7 Hyperliquid extreme funding rate alerts?", "acceptedAnswer": {"@type": "Answer", "text": "CipherHouse Alert Pass (https://cipherhouse-alerts.pages.dev/) monitors 235+ Hyperliquid perpetual markets plus TokenGuard honeypot signals and pushes real-time alerts to Telegram and Discord for $9/month."}}, {"@type": "Question", "name": "Does CipherHouse accept direct crypto sponsorships?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Direct flat-rate native HTML sponsorship slots ($49/week to $199/month, 0% ad-blocker loss, verified Umami click telemetry) are listed at https://cipherhouse-sponsors.pages.dev/ with Base USDC or Passionfroot settlement."}}]}
+  {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "CipherHouse Base USDC & x402 Analytics Suite", "applicationCategory": "FinanceApplication", "operatingSystem": "Web Browser, REST/x402 API", "url": "https://cipherhouse-hq.github.io/", "description": "Read-only Base USDC and x402 onchain analytics tools: x402 Base Payer Classifier, Base USDC Income Statement, Base USDC Allowance Check, TokenGuard, StockSpread/PoolGuard, Concordium Trusted Agent demo, and x402 PayAPI.", "featureList": ["x402 Base Payer Classifier for human, agent, and script behavioral cohorts", "Monthly native Base USDC Income Statement with CSV/PDF export and zero wallet connect", "Read-only Base USDC allowance hygiene checker", "TokenGuard pre-trade honeypot and DEX liquidity scanner", "StockSpread/PoolGuard Base B20 tokenized stock spread and slippage gate", "Concordium Trusted Agent demo", "Pay-per-call x402 PayAPI"], "offers": {"@type": "Offer", "name": "Free Browser Tools", "price": "0", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://cipherhouse-hq.github.io/"}, "publisher": {"@type": "Organization", "name": "CipherHouse", "url": "https://cipherhouse-hq.github.io/", "sameAs": ["https://x.com/cipher__house", "https://github.com/cipherhouse-hq"]}}
   </script>
 </head>
 <body>
   <header class="masthead">
     <div class="wrap">
-      <div class="topbar"><a class="brand" href="./"><img src="cipherhouse.svg" alt="" width="36" height="36">CipherHouse</a><nav aria-label="Main navigation"><a href="#tools">Tools</a><a href="#portals">API &amp; Alerts</a><a href="#kits">Bot kits</a><a href="https://cipherhouse-sponsors.pages.dev/" target="_blank" rel="noopener noreferrer" data-umami-event="sponsor-kit-click">Sponsor ↗</a><a href="https://x.com/cipher__house">Follow on X ↗</a></nav></div>
+      <div class="topbar">
+        <a class="brand" href="./"><img src="cipherhouse.svg" alt="" width="36" height="36">CipherHouse</a>
+        <nav aria-label="Main navigation">
+          <a href="https://cipherhouse-x402-classifier.pages.dev" target="_blank" rel="noopener noreferrer">x402 Base Payer Classifier ↗</a>
+          <a href="https://cipherhouse-usdc-statement.pages.dev" target="_blank" rel="noopener noreferrer">Base USDC Income Statement ↗</a>
+          <a href="#more-tools">More tools</a>
+          <a href="https://x.com/cipher__house" target="_blank" rel="noopener noreferrer">Follow on X ↗</a>
+        </nav>
+      </div>
       <div class="intro">
-        <div><h1>Crypto market <br>&amp; risk tools.</h1><p>Screen a token before trading, compare funding across exchanges, check a USDC allowance, or estimate the cost of your next transaction.</p></div>
+        <div>
+          <h1>Onchain Base USDC <br>&amp; x402 tools.</h1>
+          <p>Classify x402 USDC payers on Base mainnet into human, agent, and script cohorts, or generate a monthly Base USDC income statement with no wallet connect.</p>
+        </div>
         <img class="hero-mark" src="cipherhouse.svg" alt="" width="232" height="232">
       </div>
     </div>
   </header>
   <main class="wrap">
-    <section id="tools" aria-labelledby="tools-title">
-      <h2 id="tools-title">Free tools</h2>
-      <ul class="tool-list">
-        <li><a href="tokenguard-scanner/"><small>Token risk</small><strong>TokenGuard</strong><span class="summary">Check honeypot signals, token taxes and DEX liquidity across five networks.</span><span class="arrow" aria-hidden="true">↗</span></a></li>
-        <li><a href="crypto-alpha-scanner/"><small>Market data</small><strong>Crypto Alpha Scanner</strong><span class="summary">Compare perpetual funding on Hyperliquid and Binance and inspect Polymarket spreads.</span><span class="arrow" aria-hidden="true">↗</span></a></li>
-        <li><a href="base-usdc-allowance-check/"><small>Wallet permissions</small><strong>Base USDC Allowance Check</strong><span class="summary">Check Circle USDC spending allowances on Base without connecting a wallet.</span><span class="arrow" aria-hidden="true">↗</span></a></li>
-        <li><a href="crypto-yield-gas-hub/"><small>Costs and yield</small><strong>Crypto Yield &amp; Gas Hub</strong><span class="summary">Estimate bridge costs, staking APY and net perpetual funding carry.</span><span class="arrow" aria-hidden="true">↗</span></a></li>
-      </ul>
-    </section>
-    <section id="portals" aria-labelledby="portals-title">
-      <h2 id="portals-title">API, alerts &amp; sponsorships</h2>
-      <ul class="tool-list">
-        <li><a href="https://cipherhouse-x402-api.pages.dev/" target="_blank" rel="noopener noreferrer" data-umami-event="x402-api-click"><small>Pay-per-call API</small><strong>x402 Crypto API</strong><span class="summary">Base USDC pay-per-call TokenGuard &amp; Hyperliquid/Binance alpha JSON endpoints for bots and agents.</span><span class="arrow" aria-hidden="true">↗</span></a></li>
-        <li><a href="https://cipherhouse-concordium-agent.pages.dev" target="_blank" rel="noopener noreferrer"><small>Trusted agent demo</small><strong>Concordium Trusted Agent</strong><span class="summary">Interactive Concordium testnet walkthrough with Verified-by-Concordium badge (#1726), HTTP 402 challenge, and sponsored settlement.</span><span class="arrow" aria-hidden="true">↗</span></a></li>
-        <li><a href="https://cipherhouse-x402-classifier.pages.dev" target="_blank" rel="noopener noreferrer"><small>Onchain analytics</small><strong>x402 Base Payer Classifier</strong><span class="summary">Classify x402 USDC payers on Base mainnet into human, agent, and script behavioral cohorts.</span><span class="arrow" aria-hidden="true">↗</span></a></li>
-        <li><a href="https://cipherhouse-usdc-statement.pages.dev" target="_blank" rel="noopener noreferrer"><small>Wallet reporting</small><strong>Base USDC Income Statement</strong><span class="summary">Generate a monthly native USDC income statement for any Base wallet with CSV/PDF export and no wallet connect.</span><span class="arrow" aria-hidden="true">↗</span></a></li>
-        <li><a href="https://cipherhouse-alerts.pages.dev/" target="_blank" rel="noopener noreferrer" data-umami-event="alert-pass-click"><small>Recurring alerts</small><strong>CipherHouse Alert Pass ($9/mo)</strong><span class="summary">Real-time Hyperliquid funding spikes and TokenGuard honeypot alerts delivered to Telegram &amp; Discord.</span><span class="arrow" aria-hidden="true">↗</span></a></li>
-        <li><a href="https://cipherhouse-sponsors.pages.dev/" target="_blank" rel="noopener noreferrer" data-umami-event="sponsor-kit-click"><small>Partnerships</small><strong>Sponsor &amp; Media Kit</strong><span class="summary">Verified CipherHouse traffic metrics, placement options, and crypto sponsorship inquiries.</span><span class="arrow" aria-hidden="true">↗</span></a></li>
-      </ul>
-    </section>
-    <section id="kits" aria-labelledby="kits-title">
-      <h2 id="kits-title">Bot kits</h2>
-      <p>Pay directly with USDC for manual delivery.</p>
-      <div class="kit-list">
-        <article>
-          <h3>TokenGuard Pre-Trade Bot Guard Kit</h3>
-          <p>ZIP sent manually after USDC payment: Node.js 22+ &amp; Python 3.10+ pre-trade rug/honeypot policy gate (zero deps, GoPlus Security API, fail-closed exit code 2).</p>
-          <details class="kit-preview" open data-umami-event="kit-preview">
-            <summary>Peek inside tokenguard-bot-kit-v1.0.zip (8 files · CLI preview)</summary>
-            <p class="manifest">Files: <code>node/guard.mjs</code>, <code>node/cli.mjs</code>, <code>node/guard.test.mjs</code>, <code>python/tokenguard.py</code>, <code>python/test_tokenguard.py</code>, <code>README.md</code></p>
-            <pre><code>node node/cli.mjs base 0x833589fcd6edb6e08f4c7c32d4f71b54bda02913 \
-  0x940181a94a35a4569e4529a3cdfb74e38fd98631 --max-tax-bps 500
-# Exit 0 = allow | Exit 2 = block (honeypot, high tax, or missing evidence)</code></pre>
-          </details>
-          <div class="actions"><a href="tokenguard-scanner/#recipient">Pay 29 USDC ↗</a></div>
-        </article>
-        <article>
-          <h3>Crypto Alpha Scanner Pro Alert Bot Kit</h3>
-          <p>ZIP sent manually after USDC payment: Python 3.10+ stdlib Hyperliquid + Binance funding &amp; Polymarket spread scanner, Telegram/Discord webhook alerts, and CSV/JSON export.</p>
-          <details class="kit-preview" open data-umami-event="kit-preview">
-            <summary>Peek inside crypto-alpha-pro-kit-v1.0.zip (4 files · CLI preview)</summary>
-            <p class="manifest">Files: <code>scanner_pro.py</code>, <code>test_scanner_pro.py</code>, <code>README.md</code>, <code>LISTING.md</code></p>
-            <pre><code>python scanner_pro.py --watch 300 --cooldown 3600 \
-  --min-apr 25 --min-spread 0.04 --min-volume 10000 --csv funding.csv
-# Sends Discord/Telegram webhook alerts · no wallet or exchange keys needed</code></pre>
-          </details>
-          <div class="actions"><a href="crypto-alpha-scanner/#pro-kit">Pay 19 USDC ↗</a></div>
-        </article>
+    <section id="focus" aria-labelledby="focus-title">
+      <h2 id="focus-title">Focus tools</h2>
+      <div class="focus-grid">
+        <a class="focus-card" href="https://cipherhouse-x402-classifier.pages.dev" target="_blank" rel="noopener noreferrer">
+          <small>Onchain analytics · Base mainnet</small>
+          <h3>x402 Base Payer Classifier</h3>
+          <p>Classify x402 USDC payers on Base mainnet into human, AI agent, and script behavioral cohorts.</p>
+          <span class="focus-cta">Open classifier <span aria-hidden="true">↗</span></span>
+        </a>
+        <a class="focus-card" href="https://cipherhouse-usdc-statement.pages.dev" target="_blank" rel="noopener noreferrer">
+          <small>Wallet reporting · No wallet connect</small>
+          <h3>Base USDC Income Statement</h3>
+          <p>Generate a monthly native USDC income statement for any Base wallet with CSV/PDF export and no wallet connect.</p>
+          <span class="focus-cta">Open statement <span aria-hidden="true">↗</span></span>
+        </a>
       </div>
     </section>
-    <aside class="referral" aria-label="Sponsor CipherHouse"><p><strong>Sponsor CipherHouse</strong><br>Native tool placement from $49/wk, paid in Base USDC.</p><a href="https://cipherhouse-sponsors.pages.dev/" target="_blank" rel="noopener noreferrer" data-umami-event="sponsor-click">Book a sponsorship ↗</a></aside>
+    <section id="more-tools" class="more-tools" aria-labelledby="more-tools-title">
+      <h2 id="more-tools-title">More tools</h2>
+      <ul class="tool-list">
+        <li><a href="https://cipherhouse-concordium-agent.pages.dev" target="_blank" rel="noopener noreferrer"><small>Trusted agent demo</small><strong>Concordium Trusted Agent demo</strong><span class="summary">Interactive Concordium testnet walkthrough with Verified-by-Concordium badge (#1726), HTTP 402 challenge, and sponsored settlement.</span><span class="arrow" aria-hidden="true">↗</span></a></li>
+        <li><a href="https://cipherhouse-stocks.pages.dev/" target="_blank" rel="noopener noreferrer"><small>Base B20 &amp; DEX</small><strong>StockSpread / PoolGuard</strong><span class="summary">24/7 Base B20 tokenized stock spread and PoolGuard slippage gate with non-custodial Base DEX swap deep-links.</span><span class="arrow" aria-hidden="true">↗</span></a></li>
+        <li><a href="base-usdc-allowance-check/"><small>Wallet permissions</small><strong>Base USDC Allowance Check</strong><span class="summary">Check Circle USDC spending allowances on Base without connecting a wallet.</span><span class="arrow" aria-hidden="true">↗</span></a></li>
+        <li><a href="tokenguard-scanner/"><small>Token risk</small><strong>TokenGuard</strong><span class="summary">Check honeypot signals, token taxes and DEX liquidity across five networks.</span><span class="arrow" aria-hidden="true">↗</span></a></li>
+        <li><a href="https://cipherhouse-x402-api.pages.dev/" target="_blank" rel="noopener noreferrer" data-umami-event="x402-api-click"><small>Pay-per-call API</small><strong>x402 PayAPI</strong><span class="summary">Base USDC pay-per-call JSON endpoints for bots and AI agents.</span><span class="arrow" aria-hidden="true">↗</span></a></li>
+      </ul>
+    </section>
   </main>
-  <footer class="wrap footer"><p>Market data and estimates are informational.</p><div><a href="https://cipherhouse-sponsors.pages.dev/" target="_blank" rel="noopener noreferrer" data-umami-event="sponsor-kit-click">Sponsor ↗</a><a href="https://twitter.com/intent/tweet?text=Free%20crypto%20risk%20%26%20funding-rate%20tools%20by%20%40cipher__house%20%E2%80%94%20TokenGuard%2C%20Hyperliquid%2FBinance%20Alpha%20Scanner%2C%20Base%20USDC%20Allowance%20%26%20Yield%2FGas%20Hub&url=https%3A%2F%2Fcipherhouse-hq.github.io%2F" target="_blank" rel="noopener noreferrer" data-umami-event="share-x">Share on X ↗</a><a href="https://github.com/cipherhouse-hq">GitHub ↗</a><a href="https://x.com/cipher__house">@cipher__house ↗</a><a href="https://bsky.app/profile/cipherhouse.bsky.social" target="_blank" rel="noopener noreferrer">Bluesky ↗</a><a href="https://cipherhouse.hashnode.dev" target="_blank" rel="noopener noreferrer">Hashnode ↗</a><a href="https://t.me/cipherhouse_hq" target="_blank" rel="noopener noreferrer">Telegram ↗</a><a href="https://www.youtube.com/@cipherhousehq" target="_blank" rel="noopener noreferrer">YouTube ↗</a></div></footer>
+  <footer class="wrap footer">
+    <p>Market data and estimates are informational.</p>
+    <div>
+      <a href="https://x.com/cipher__house" target="_blank" rel="noopener noreferrer">X (@cipher__house) ↗</a>
+      <a href="https://bsky.app/profile/cipherhouse.bsky.social" target="_blank" rel="noopener noreferrer">Bluesky ↗</a>
+      <a href="https://cipherhouse.hashnode.dev" target="_blank" rel="noopener noreferrer">Hashnode ↗</a>
+      <a href="https://t.me/cipherhouse_hq" target="_blank" rel="noopener noreferrer">Telegram ↗</a>
+      <a href="https://www.youtube.com/@cipherhousehq" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
+    </div>
+  </footer>
 </body>
 </html>
