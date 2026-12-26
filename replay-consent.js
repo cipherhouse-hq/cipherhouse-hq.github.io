@@ -8,7 +8,7 @@
   if (!me) return;
   var id = me.getAttribute('data-website-id');
   var contact = me.getAttribute('data-contact');
-  var host = (me.getAttribute('data-host') || 'https://analytics.ratingplay.cc').replace(/\/$/, '');
+  var host = (me.getAttribute('data-host') || 'https://analytics.ratingplay.cc').replace(/\/+$/, '');
   var exclude = me.getAttribute('data-exclude');
   var KEY = 'replay_consent_v1';
   if (!id || !contact) return;
@@ -25,9 +25,12 @@
   var URL_KEY = /[\/=][1-9A-HJ-NP-Za-km-z]{32,44}(?=$|[\/?&#])/;
   var SAFE_QUERY = /^(utm_[a-z]+|ref|src|gclid|fbclid)$/;
 
+  function decode(s) { return s.replace(/%[0-7][0-9a-fA-F]/g, function (m) { return String.fromCharCode(parseInt(m.slice(1), 16)); }); }
+  function secret(s) { return SECRET.test(s) || SECRET.test(decode(s)); }
+
   function urlAllowed() {
     if (exclude && new RegExp(exclude).test(location.pathname)) return false;
-    if (location.hash.indexOf('=') > -1 || SECRET.test(location.href) || URL_KEY.test(location.pathname)) return false;
+    if (location.hash.indexOf('=') > -1 || secret(location.href) || URL_KEY.test(location.pathname)) return false;
     var query = new URLSearchParams(location.search), keys = query.keys(), k;
     if (query.get('src') === 'internal') return false; // our own visits
     while (!(k = keys.next()).done) if (!SAFE_QUERY.test(k.value)) return false;
@@ -41,6 +44,16 @@
   var CSS_QUERY = /url\((\s*['"]?)(?!data:)([^'")?#]*)[?#][^'")]*?(['"]?\s*)\)/gi;
   function css(v) { return v.replace(CSS_QUERY, 'url($1$2$3)'); }
   function stars(v) { return v.replace(/\S/g, '*'); }
+  // Inline styles: custom properties and generated content can hold typed text.
+  function inline(v) {
+    if (typeof v === 'string') return css(v).replace(/\/\*[\s\S]*?(\*\/|$)/g, '').replace(/(^|;)\s*(--[^:;]*|content)\s*:(\s*("[^"]*"|'[^']*'|[^;"']))*/gi, '$1');
+    if (v && typeof v === 'object') Object.keys(v).forEach(function (p) {
+      if (/^(--|content$)/i.test(p)) delete v[p];
+      else if (typeof v[p] === 'string') v[p] = css(v[p]);
+      else if (Array.isArray(v[p]) && typeof v[p][0] === 'string') v[p][0] = css(v[p][0]);
+    });
+    return v;
+  }
   function bare(u) { return u.split('?')[0].split('#')[0]; }
   function scrub(o) {
     if (!o || typeof o !== 'object') return;
@@ -52,10 +65,10 @@
         var v = at[k];
         if (!KEEP.test(k)) delete at[k];
         else if (URLS.test(k)) {
-          // Links become "#" (a change record has no tag name); "#icon" references stay.
-          if (typeof v === 'string') at[k] = v.charAt(0) === '#' ? v : k === 'href' && o.tagName !== 'link' ? '#' : bare(v);
-        } else if (typeof v === 'string') at[k] = css(v);
-        else if (v && typeof v === 'object') Object.keys(v).forEach(function (p) { if (typeof v[p] === 'string') v[p] = css(v[p]); });
+          // Links become "#" (a change record has no tag name); only SVG "#icon" references stay.
+          if (typeof v === 'string') at[k] = v.charAt(0) === '#' && (k === 'xlink:href' || o.tagName === 'use') ? v : k === 'href' && o.tagName !== 'link' ? '#' : bare(v);
+        } else if (k.toLowerCase() === 'style') at[k] = inline(v);
+        else if (typeof v === 'string') at[k] = css(v);
       });
     }
     if (typeof o.textContent === 'string') o.textContent = o.isStyle ? css(o.textContent) : stars(o.textContent);
@@ -64,6 +77,8 @@
       if (typeof o.text === 'string') o.text = stars(o.text);
       o.isChecked = false;
     }
+    // Single CSS declaration changes can carry typed text (custom properties, generated content, URLs).
+    if (o.set && typeof o.set.value === 'string' && (/^(--|content$)/.test(o.set.property) || /["']|url\(/i.test(o.set.value))) o.set.value = '';
     ['rule', 'replace', 'replaceSync'].forEach(function (k) { if (typeof o[k] === 'string') o[k] = css(o[k]); });
     if (typeof o.href === 'string') o.href = bare(o.href);
     if (typeof o.url === 'string') o.url = bare(o.url);
@@ -78,13 +93,18 @@
       if (events.some(function (e) { return e.type === 'umami:rrweb-event-fragment'; })) return null;
       scrub(events);
       var out = JSON.stringify(data);
-      return SECRET.test(out) ? null : out;
+      return secret(out) ? null : out;
     } catch (e) { return null; }
   }
 
   var loaded = false;
+  // Set on withdrawal (this tab or another); nothing more is uploaded until the page is reloaded.
+  var withdrawn = false;
+  window.addEventListener('storage', function (e) {
+    if (e.key === null || (e.key === KEY && e.newValue !== 'yes')) withdrawn = true;
+  });
   function record() {
-    if (loaded || !urlAllowed()) return;
+    if (loaded || withdrawn || !urlAllowed()) return;
     loaded = true;
     // After any visit to a disallowed address, nothing more is uploaded until the page is reloaded:
     // events captured there may still be waiting in the recorder's buffer.
@@ -101,7 +121,7 @@
     window.fetch = function (input, init) {
       if (String(input && input.url || input).indexOf(host + '/api/record') === 0) {
         check();
-        var body = !blocked && store.get(KEY) === 'yes' ? clean(init && init.body) : null;
+        var body = !blocked && !withdrawn && store.get(KEY) === 'yes' ? clean(init && init.body) : null;
         if (body === null) return Promise.resolve(new Response('{}'));
         init = Object.assign({}, init, { body: body });
       }
@@ -122,7 +142,7 @@
     detail: [
       '수집: 마우스·터치 움직임, 클릭 위치, 스크롤, 화면 구조와 크기, 방문 주소. 글자와 입력값은 별표로 가립니다.',
       '목적: 사용하기 어려운 부분을 찾아 고치기. 광고에 쓰거나 팔지 않습니다.',
-      '보관: 운영자가 직접 관리하는 한국의 서버에 30일 보관 후 삭제합니다(클릭·스크롤 위치 통계는 180일). 전송은 Cloudflare망을 거칩니다.',
+      '보관: 운영자가 직접 관리하는 한국의 서버에 보관합니다. 화면 녹화는 30일 후 삭제하고, 클릭·스크롤 위치와 방문 통계는 이름·연락처 없이 분석자료로 서비스 운영 기간 동안 보관합니다(백업 포함). 전송은 Cloudflare망을 거칩니다.',
       '방문 통계(페이지, 유입 경로, 기기 종류, 국가)는 쿠키 없이 별도로 집계합니다.',
       '언제든 이 안내의 "거부"로 철회할 수 있습니다. 문의·삭제 요청: '
     ],
@@ -133,7 +153,7 @@
     detail: [
       'Collected: pointer movement, clicks, scrolling, page structure and size, page address. Text and input values are replaced with asterisks.',
       'Purpose: finding and fixing usability problems. Not used for advertising and not sold.',
-      'Storage: on a server we run ourselves in South Korea, deleted after 30 days (click and scroll position statistics after 180 days). Traffic passes through Cloudflare.',
+      'Storage: on a server we run ourselves in South Korea. Screen recordings are deleted after 30 days. Click and scroll positions and visit statistics are kept as analysis data, without your name or contact details, for as long as we run the service (including backups). Traffic passes through Cloudflare.',
       'Visit statistics (page, referrer, device type, country) are counted separately without cookies.',
       'You can withdraw at any time by choosing "Decline" here. Questions or deletion requests: '
     ],
@@ -150,10 +170,12 @@
   var box;
   function choose(v) {
     var was = store.get(KEY);
+    if (v !== 'yes' && loaded) withdrawn = true; // before storage, which may fail
     store.set(KEY, v);
     box.remove(); box = null;
     if (v === 'yes') record();
-    else if (was === 'yes') location.reload(); // stops a running recorder
+    // Reload stops a running recorder. Not if the choice could not be saved: "yes" would start it again.
+    else if (was === 'yes' && store.get(KEY) !== 'yes') location.reload();
     link();
   }
 
@@ -189,10 +211,14 @@
     document.body.appendChild(opener);
   }
 
-  window.replayConsent = { open: banner };
-  if (!urlAllowed()) return;
-  var choice = store.get(KEY);
-  if (choice === 'yes') { record(); link(); }
-  else if (choice === 'no') link();
-  else banner();
+  function start() {
+    window.replayConsent = { open: banner };
+    if (!urlAllowed()) return;
+    var choice = store.get(KEY);
+    if (choice === 'yes') { record(); link(); }
+    else if (choice === 'no') link();
+    else banner();
+  }
+  if (document.body) start();
+  else document.addEventListener('DOMContentLoaded', start);
 })();
