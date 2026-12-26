@@ -100,9 +100,22 @@
   var loaded = false;
   // Set on withdrawal (this tab or another); nothing more is uploaded until the page is reloaded.
   var withdrawn = false;
+  // Only a reload stops a running recorder (memory buffer and listeners included). The browser asks first on
+  // a page the visitor has interacted with, so typed work is not lost silently; uploads stay blocked either way.
+  var stopping = false;
+  function stop() {
+    withdrawn = true;
+    if (!loaded || stopping) return;
+    stopping = true;
+    window.addEventListener('beforeunload', function (e) { e.preventDefault(); e.returnValue = ''; }, { once: true });
+    location.reload();
+  }
   window.addEventListener('storage', function (e) {
-    if (e.key === null || (e.key === KEY && e.newValue !== 'yes')) withdrawn = true;
+    var local; try { local = e.storageArea === localStorage; } catch (x) { return; }
+    if (local && (e.key === null || (e.key === KEY && e.newValue !== 'yes'))) stop();
   });
+  // A page restored from the back/forward cache got no storage event.
+  window.addEventListener('pageshow', function (e) { if (e.persisted && loaded && store.get(KEY) !== 'yes') stop(); });
   function record() {
     if (loaded || withdrawn || !urlAllowed()) return;
     loaded = true;
